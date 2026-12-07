@@ -17,6 +17,7 @@ export default function Page() {
   const [entered, setEntered] = useState(false);
   const [typed, setTyped] = useState("");
   const [muted, setMuted] = useState(false);
+  const [videoError, setVideoError] = useState(false);
   const player = useRef<any>(null);
   const apiReady = useRef(false);
 
@@ -39,6 +40,7 @@ export default function Page() {
         videoId: VIDEO_ID,
         playerVars: { autoplay: 1, start: START, controls: 0, disablekb: 1, modestbranding: 1, playsinline: 1, rel: 0 },
         events: {
+          onError: () => setVideoError(true),
           onReady: (e: any) => { e.target.seekTo(START); e.target.unMute(); e.target.playVideo(); },
           onStateChange: (e: any) => { if (e.data === 0) { e.target.seekTo(START); e.target.playVideo(); } },
         },
@@ -85,7 +87,7 @@ export default function Page() {
 
   return (
     <main className="stage">
-      <div className="bg">{entered && <div id="yt" />}</div>
+      <div className="bg"><div id="yt" /></div>
       <div className="shade" />
 
       {!entered ? (
@@ -112,6 +114,7 @@ export default function Page() {
           </ul>
         </section>
       )}
+      {videoError && <p className="vidnote">video unavailable (embedding may be disabled)</p>}
       {entered && (
         <button className="mute" onClick={toggleMute} aria-label={muted ? "Unmute" : "Mute"}>
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
