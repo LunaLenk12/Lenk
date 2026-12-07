@@ -64,3 +64,5 @@ a span { color: rgba(255,255,255,.65); }
   border-radius: 50%; border: 1px solid rgba(255,255,255,.2); background: rgba(0,0,0,.45); color: #fff; cursor: pointer;
   backdrop-filter: blur(6px); transition: transform .15s, background .15s; animation: rise .6s ease 1s both; }
 .mute:hover { transform: scale(1.1); background: rgba(255,255,255,.16); }
+
+.vidnote { position: fixed; left: 18px; bottom: 22px; z-index: 5; font-size: .75rem; color: rgba(255,255,255,.7); }
