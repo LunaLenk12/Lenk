@@ -66,3 +66,5 @@ a span { color: rgba(255,255,255,.65); }
 .mute:hover { transform: scale(1.1); background: rgba(255,255,255,.16); }
 
 .vidnote { position: fixed; left: 18px; bottom: 22px; z-index: 5; font-size: .75rem; color: rgba(255,255,255,.7); }
+.bg { opacity: 0; transition: opacity 1.2s ease; }
+.bg.on { opacity: 1; }
