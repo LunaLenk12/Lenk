@@ -18,6 +18,7 @@ export default function Page() {
   const [typed, setTyped] = useState("");
   const [muted, setMuted] = useState(false);
   const [videoError, setVideoError] = useState(false);
+  const [playing, setPlaying] = useState(false);
   const player = useRef<any>(null);
   const apiReady = useRef(false);
 
@@ -38,11 +39,11 @@ export default function Page() {
     const make = () => {
       player.current = new w.YT.Player("yt", {
         videoId: VIDEO_ID,
-        playerVars: { autoplay: 1, start: START, controls: 0, disablekb: 1, modestbranding: 1, playsinline: 1, rel: 0 },
+        playerVars: { autoplay: 1, start: START, controls: 0, disablekb: 1, modestbranding: 1, playsinline: 1, rel: 0, fs: 0, iv_load_policy: 3 },
         events: {
           onError: () => setVideoError(true),
           onReady: (e: any) => { e.target.seekTo(START); e.target.unMute(); e.target.playVideo(); },
-          onStateChange: (e: any) => { if (e.data === 0) { e.target.seekTo(START); e.target.playVideo(); } },
+          onStateChange: (e: any) => { if (e.data === 1) setPlaying(true); if (e.data === 0) { e.target.seekTo(START); e.target.playVideo(); } },
         },
       });
     };
@@ -87,7 +88,7 @@ export default function Page() {
 
   return (
     <main className="stage">
-      <div className="bg"><div id="yt" /></div>
+      <div className={`bg ${playing ? "on" : ""}`}><div id="yt" /></div>
       <div className="shade" />
 
       {!entered ? (
